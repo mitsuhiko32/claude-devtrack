@@ -36,26 +36,48 @@ Gitにコミット → チーム全員と共有
 
 ## クイックスタート
 
+**1. hookをプロジェクトに追加**
+
 ```bash
-# 1. プロジェクトに追加
-git clone https://github.com/your-org/claude-devtrack .claude-devtrack
-
-# 2. hookと設定をコピー
 mkdir -p .claude/hooks
-cp .claude-devtrack/hooks/post-tool-use.sh .claude/hooks/
-cp .claude-devtrack/.devtrackignore .
 
-# 3. Claude Codeで有効化（.claude/settings.json）
+curl -o .claude/hooks/post-tool-use.sh \
+  https://raw.githubusercontent.com/mitsuhiko32/claude-devtrack/main/hooks/post-tool-use.sh
+
+chmod +x .claude/hooks/post-tool-use.sh
+```
+
+**2. .devtrackignoreを追加**
+
+```bash
+curl -o .devtrackignore \
+  https://raw.githubusercontent.com/mitsuhiko32/claude-devtrack/main/.devtrackignore
+```
+
+**3. Claude Codeでhookを有効化**
+
+`.claude/settings.json` に追記：
+
+```json
 {
   "hooks": {
     "PostToolUse": [".claude/hooks/post-tool-use.sh"]
   }
 }
-
-# 4. GitHub Actionsワークフローをコピー
-mkdir -p .github/workflows
-cp .claude-devtrack/.github/workflows/dashboard.yml .github/workflows/
 ```
+
+**4. ダッシュボードを設定（任意）**
+
+```bash
+mkdir -p .github/workflows
+
+curl -o .github/workflows/claude-devtrack.yml \
+  https://raw.githubusercontent.com/mitsuhiko32/claude-devtrack/main/.github/workflows/dashboard.yml
+```
+
+リポジトリの `Settings → Pages → Source` を `GitHub Actions` に変更。
+
+以上です。あとは普通にClaude Codeで作業するだけで `.devtrack/` が自動生成されます。
 
 ---
 
@@ -102,7 +124,7 @@ GitHub Pagesに週次公開。GitHub API + `.devtrack/` 差分から生成。
 - 未解決課題（`## 要確認` から自動マッピング）
 - 前週との差分
 
-**コスト:** 無料。必要な認証情報は `GITHUB_TOKEN` のみ（Actionsが自動で保持）
+**コスト:** 無料。認証情報の設定は不要 — `GITHUB_TOKEN` はGitHub Actionsが自動で保持
 
 **更新タイミング:**
 - 自動：毎週月曜日（GitHub Actions）

@@ -12,7 +12,7 @@ No extra tools. No credentials. Just Claude Code + Git.
 
 - *"Why did B-san design it this way?"* → have to ask them directly
 - Design decisions live only in people's heads
-- New members take weeks to get up to speed  
+- New members take weeks to get up to speed
 - Docs go stale the moment they're written
 - Managers spend Monday morning chasing status updates
 
@@ -36,26 +36,48 @@ Every Monday, GitHub Actions reads the diff + GitHub API and publishes a manager
 
 ## Quick Start
 
+**1. Add the hook to your project**
+
 ```bash
-# 1. Add to your project
-git clone https://github.com/your-org/claude-devtrack .claude-devtrack
-
-# 2. Copy hook and config
 mkdir -p .claude/hooks
-cp .claude-devtrack/hooks/post-tool-use.sh .claude/hooks/
-cp .claude-devtrack/.devtrackignore .
 
-# 3. Enable in Claude Code (.claude/settings.json)
+curl -o .claude/hooks/post-tool-use.sh \
+  https://raw.githubusercontent.com/mitsuhiko32/claude-devtrack/main/hooks/post-tool-use.sh
+
+chmod +x .claude/hooks/post-tool-use.sh
+```
+
+**2. Add .devtrackignore**
+
+```bash
+curl -o .devtrackignore \
+  https://raw.githubusercontent.com/mitsuhiko32/claude-devtrack/main/.devtrackignore
+```
+
+**3. Enable the hook in Claude Code**
+
+Add to `.claude/settings.json`:
+
+```json
 {
   "hooks": {
     "PostToolUse": [".claude/hooks/post-tool-use.sh"]
   }
 }
-
-# 4. Copy GitHub Actions workflow
-mkdir -p .github/workflows
-cp .claude-devtrack/.github/workflows/dashboard.yml .github/workflows/
 ```
+
+**4. Set up the dashboard (optional)**
+
+```bash
+mkdir -p .github/workflows
+
+curl -o .github/workflows/claude-devtrack.yml \
+  https://raw.githubusercontent.com/mitsuhiko32/claude-devtrack/main/.github/workflows/dashboard.yml
+```
+
+Then go to your repo `Settings → Pages → Source` and select `GitHub Actions`.
+
+That's it. Start working with Claude Code — `.devtrack/` files will appear automatically.
 
 ---
 
@@ -102,7 +124,7 @@ Published weekly to GitHub Pages. Powered by GitHub API + `.devtrack/` diff.
 - Open issues mapped from `## TODO` entries
 - Week-over-week diff of what changed
 
-**Cost:** Free. `GITHUB_TOKEN` is the only credential needed.
+**Cost:** Free. No credentials needed — `GITHUB_TOKEN` is provided automatically by GitHub Actions.
 
 **Update schedule:**
 - Automatic: every Monday via GitHub Actions
@@ -127,7 +149,7 @@ docs/index.html → GitHub Pages
 ## Roadmap
 
 - [x] PostToolUse hook → `.devtrack/` auto-generation
-- [x] `.devtrackignore` support  
+- [x] `.devtrackignore` support
 - [x] Weekly dashboard (GitHub Actions + GitHub Pages)
 - [x] Milestone progress + PR status
 - [x] Open issues from `## TODO`
