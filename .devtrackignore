@@ -1,0 +1,49 @@
+# claude-devtrack ignore file
+# Files listed here will NOT get a .devtrack entry
+# Same syntax as .gitignore
+
+# Auto-generated
+node_modules/
+dist/
+build/
+__pycache__/
+*.lock
+*.min.js
+*.min.css
+.next/
+.nuxt/
+
+# Tests
+test/
+tests/
+spec/
+__tests__/
+*.test.*
+*.spec.*
+
+# Simple config
+.gitignore
+.eslintrc
+.eslintrc.*
+.prettierrc
+.prettierrc.*
+.editorconfig
+*.log
+
+# UI components
+src/components/
+src/pages/
+src/views/
+src/assets/
+src/styles/
+public/
+
+# Documentation
+docs/
+README.md
+CHANGELOG.md
+LICENSE
+
+# claude-devtrack itself
+.devtrack/
+.devtrackignore
